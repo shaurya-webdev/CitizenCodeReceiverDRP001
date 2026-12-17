@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Citizen Code - The Democratic Republic of Potentia</title>
+<style>
+  *{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{margin:0;background:#f1f5f9;color:#1e293b}
+  .flag-bar{display:flex;height:8px}
+  .flag-bar div:nth-child(1){flex:1;background:#D21034}
+  .flag-bar div:nth-child(2){flex:2;background:#fff}
+  .flag-bar div:nth-child(3){flex:1;background:#003087}
+  header{background:#fff;text-align:center;padding:20px;border-bottom:4px solid #F2A900}
+  header h1{margin:8px 0 4px;color:#003087;font-size:28px;line-height:1.2}
+  header h1 span{color:#D21034}
+  .container{max-width:650px;margin:22px auto;background:#fff;border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.1);border-top:6px solid #003087}
+  h2{color:#003087;border-left:5px solid #D21034;padding-left:10px}
+  label{font-weight:600;display:block;margin:14px 0 6px}
+  input,select{width:100%;padding:11px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px}
+  .row{display:flex;gap:12px}.row>div{flex:1}
+  .options{display:flex;flex-wrap:wrap;gap:8px}
+  .options label{font-weight:400;background:#eff6ff;border:1.5px solid #bfdbfe;padding:8px 12px;border-radius:20px;cursor:pointer;margin:0;display:flex;gap:6px;align-items:center}
+  .options input{width:auto}
+  .options label:has(input:checked){background:#003087;color:#fff;border-color:#003087}
+  button{width:100%;margin-top:20px;background:#D21034;color:#fff;border:none;padding:14px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
+  button:hover{background:#a50d2a}
+  #result{display:none;background:linear-gradient(135deg,#003087,#0a4db3);color:#fff;padding:22px;border-radius:14px;margin-top:22px;text-align:center;position:relative;overflow:hidden}
+  #result:before{content:"🦅";font-size:60px;position:absolute;top:-10px;right:12px;opacity:.25}
+  #result h3{margin:0;color:#F2A900}
+  #code{font-size:32px;font-weight:900;letter-spacing:2px;background:#fff;color:#003087;padding:10px 16px;border-radius:10px;display:inline-block;margin:12px 0}
+  .copy-btn{background:#F2A900 !important;color:#003087 !important;margin-top:10px;padding:10px !important;font-size:15px}
+  .note{font-size:13px;color:#64748b;margin-top:12px;text-align:center}
+  @media(max-width:600px){.row{flex-direction:column}#code{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="flag-bar"><div></div><div></div><div></div></div>
+<header>
+  <h1>THE DEMOCRATIC REPUBLIC<br><span>OF POTENTIA</span></h1>
+  <p>Ministry of Citizenship • Get Your Citizen Code</p>
+  <p style="font-size:13px;color:#64748b">Your Citizen Code is used for Tax, Passport, Voting & Bank in Potentia</p>
+</header>
+
+<div class="container">
+<form id="citizenForm">
+  <h2>1. Your Details</h2>
+  <label>Full Name *</label>
+  <input id="name" required placeholder="e.g. Shaurya Ranga">
+
+  <div class="row">
+    <div>
+      <label>Date of Birth *</label>
+      <input type="date" id="dob" required>
+    </div>
+    <div>
+      <label>Gender *</label>
+      <select id="gender" required>
+        <option value="">Select</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+    </div>
+  </div>
+
+  <label>City of Residence *</label>
+  <select id="city" required>
+    <option value="">Select your city</option>
+    <option value="NPC">New Potentia City</option>
+    <option value="PE">Port Eagle</option>
+    <option value="SV">Starville</option>
+    <option value="GH">Goldhaven</option>
+    <option value="BL">Blue Lake City</option>
+    <option value="FT">Freedom Town</option>
+  </select>
+
+  <label>Phone / Email *</label>
+  <input id="contact" required placeholder="e.g. 98765 43210 or you@example.com">
+
+  <h2>2. Type of Citizenship</h2>
+  <div class="options">
+    <label><input type="radio" name="type" value="Born Citizen" checked> Born Citizen</label>
+    <label><input type="radio" name="type" value="New Citizen"> New Citizen</label>
+    <label><input type="radio" name="type" value="Honorary Citizen"> Honorary Citizen</label>
+  </div>
+
+  <div style="margin-top:16px;display:flex;gap:8px;align-items:flex-start;font-size:14px">
+    <input type="checkbox" required style="width:auto;margin-top:3px">
+    <span>I confirm I am a loyal citizen of The Democratic Republic of Potentia.</span>
+  </div>
+
+  <button type="submit">Generate My Citizen Code →</button>
+
+  <div id="result">
+    <h3>🎉 Welcome, Citizen of Potentia!</h3>
+    <p id="welcomeText" style="margin:8px 0 0"></p>
+    <div id="code">DRP-XXXX-XXXX</div>
+    <p style="margin:0;font-size:14px">Keep this code safe. Use it for Tax, Passport & Voting.</p>
+    <button type="button" class="copy-btn" onclick="copyCode()">📋 Copy Code</button>
+    <p id="copyMsg" style="font-size:13px;color:#bbf7d0;margin:6px 0 0"></p>
+  </div>
+
+  <p class="note">This is a fun code for the fictional country of Potentia. Format: DRP - City Code - Birth Year - Random Number</p>
+</form>
+</div>
+
+<script>
+document.getElementById('citizenForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  let name = document.getElementById('name').value.trim();
+  let dob = document.getElementById('dob').value;
+  let cityCode = document.getElementById('city').value;
+  let type = document.querySelector('input[name="type"]:checked').value;
+
+  if(!dob || !cityCode){
+    alert("Please fill Date of Birth and City");
+    return;
+  }
+
+  let year = dob.split("-")[0];
+  let random = Math.floor(1000 + Math.random()*9000);
+  let code = "DRP-" + cityCode + "-" + year + "-" + random;
+
+  document.getElementById('code').innerText = code;
+  document.getElementById('welcomeText').innerText = name + " • " + type + " • " + cityCode;
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('copyMsg').innerText = "";
+  window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'});
+});
+
+function copyCode(){
+  let code = document.getElementById('code').innerText;
+  navigator.clipboard.writeText(code);
+  document.getElementById('copyMsg').innerText = "✅ Copied! " + code;
+}
+</script>
+</body>
+</html>
